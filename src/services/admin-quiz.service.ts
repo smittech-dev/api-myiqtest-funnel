@@ -69,13 +69,17 @@ export class AdminQuizService {
 
         // quiz.id is a bigint; comparing it to a non-numeric string would make
         // Postgres throw, so the id branch is only added when there is one.
+        // Free text matches the email or the ad campaign the visitor landed
+        // from (`utm_campaign`, kept in the landing-URL jsonb).
+        const textMatch =
+          "(quiz.email ILIKE :likeTerm OR quiz.landing_url_details->>'utm_campaign' ILIKE :likeTerm)";
         if (id) {
-          qb.andWhere('(quiz.id = :exactId OR quiz.email ILIKE :emailTerm)', {
+          qb.andWhere(`(quiz.id = :exactId OR ${textMatch})`, {
             exactId: id,
-            emailTerm: `%${term}%`
+            likeTerm: `%${term}%`
           });
         } else {
-          qb.andWhere('quiz.email ILIKE :emailTerm', { emailTerm: `%${term}%` });
+          qb.andWhere(textMatch, { likeTerm: `%${term}%` });
         }
       }
     }

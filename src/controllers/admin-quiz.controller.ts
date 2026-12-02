@@ -7,7 +7,7 @@ import { AdminQuizStatusFilter } from '../types/admin.types.js';
 export class AdminQuizController {
   /**
    * GET /admin/quiz-submissions
-   * Filters: search (quiz id or email), status, language, from, to, page, page_size
+   * Filters: search (quiz id, email or campaign), status, language, from, to, page, page_size
    */
   static async list(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {

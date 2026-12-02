@@ -443,7 +443,7 @@ const adminDataPaths = {
           in: 'query',
           name: 'search',
           schema: { type: 'string', maxLength: 255 },
-          description: 'Exact quiz id (numeric) or partial customer email.'
+          description: 'Exact quiz id (numeric), result-link token, partial customer email or partial campaign name (utm_campaign).'
         },
         {
           in: 'query',
