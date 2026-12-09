@@ -40,7 +40,16 @@ export class AdminQuizService {
   async listSubmissions(
     query: AdminQuizListQuery
   ): Promise<AdminPaginatedResult<AdminQuizListItem>> {
-    const { search, status = 'all', language = 'all', page, page_size, from, to } = query;
+    const {
+      search,
+      status = 'all',
+      language = 'all',
+      gender = 'all',
+      page,
+      page_size,
+      from,
+      to
+    } = query;
 
     const qb = this.quizRepository.createQueryBuilder('quiz');
 
@@ -53,6 +62,13 @@ export class AdminQuizService {
 
     if (language !== 'all') {
       qb.andWhere('quiz.language = :language', { language });
+    }
+
+    // The gender picked on the landing page, not the Personal Detail answer.
+    if (gender === 'none') {
+      qb.andWhere('quiz.selected_gender IS NULL');
+    } else if (gender !== 'all') {
+      qb.andWhere('quiz.selected_gender = :gender', { gender });
     }
 
     if (search) {
@@ -156,6 +172,7 @@ export class AdminQuizService {
         last_name: quiz.last_name,
         age: quiz.age,
         gender: quiz.gender,
+        selected_gender: quiz.selected_gender,
         iq_score: quiz.iq_score,
         duration_seconds: quiz.duration_seconds,
         language: quiz.language,

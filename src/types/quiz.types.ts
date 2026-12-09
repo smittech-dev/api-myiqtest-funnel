@@ -19,6 +19,8 @@ export interface QuizSubmitPayload {
   category_scores?: CategoryScores;
   duration_seconds?: number;
   language?: string;
+  /** The landing-page gender pick; absent or null when there was none. */
+  selected_gender?: 'male' | 'female' | null;
   landing_url_details?: {
     landing_url?: string;
     utm_source?: string;

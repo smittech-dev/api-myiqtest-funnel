@@ -36,10 +36,14 @@ export type AdminQuizStatusFilter =
   | 'subscription'
   | 'no_purchase';
 
+export type AdminQuizGenderFilter = 'all' | 'male' | 'female' | 'none';
+
 export interface AdminQuizListQuery extends DateRangeFilter {
   search?: string;
   status?: AdminQuizStatusFilter;
   language?: 'all' | 'ja' | 'en';
+  /** The landing-page gender pick; 'none' = no pick (selected_gender IS NULL). */
+  gender?: AdminQuizGenderFilter;
   page: number;
   page_size: number;
 }
@@ -52,6 +56,8 @@ export interface AdminQuizListItem {
   last_name: string | null;
   age: string | null;
   gender: string | null;
+  /** The landing-page gender pick (male/female), null when none was made. */
+  selected_gender: 'male' | 'female' | null;
   iq_score: number | null;
   duration_seconds: number | null;
   language: string;

@@ -19,6 +19,9 @@ const submitQuizSchema = z.object({
   category_scores: z.record(z.number()).optional(),
   duration_seconds: z.number().int().nonnegative().optional(),
   language: z.string().optional(),
+  // The gender picked on a landing page (/explore-iq), which themes the
+  // funnel. Absent or null when the visitor did not pick one.
+  selected_gender: z.enum(['male', 'female']).nullable().optional(),
   landing_url_details: z.object({
     landing_url: z.string().optional(),
     utm_source: z.string().optional(),

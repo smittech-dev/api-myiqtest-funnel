@@ -45,6 +45,7 @@ export class QuizService {
       category_scores,
       duration_seconds,
       language = 'ja',
+      selected_gender,
       landing_url_details
     } = payload;
 
@@ -65,6 +66,7 @@ export class QuizService {
         // Clamped to the column: an over-long value must never cost the quiz.
         ip_address: ipAddress ? ipAddress.slice(0, 100) : null,
         country_code: lang === 'ja' ? 'JP' : 'US',
+        selected_gender: selected_gender ?? null,
         landing_url_details: landing_url_details || null,
         report_urls: null
       };
@@ -149,6 +151,7 @@ export class QuizService {
       category_scores: Record<string, number> | null;
       language: string;
       duration_seconds: number | null;
+      selected_gender: 'male' | 'female' | null;
     };
     customer: {
       email: string;
@@ -186,7 +189,8 @@ export class QuizService {
         iq_score: result.iq_score,
         category_scores: result.category_scores,
         language: result.language,
-        duration_seconds: result.duration_seconds
+        duration_seconds: result.duration_seconds,
+        selected_gender: result.selected_gender
       },
       customer: {
         // Never the placeholder: it is ours, not the customer's, and a page
@@ -220,6 +224,8 @@ export class QuizService {
       language: string;
       duration_seconds: number | null;
       completed_at: Date;
+      /** The landing-page gender pick, which themes the report. */
+      selected_gender: 'male' | 'female' | null;
     };
     customer: {
       email: string;
@@ -279,7 +285,8 @@ export class QuizService {
         category_scores: result.category_scores,
         language: result.language,
         duration_seconds: result.duration_seconds,
-        completed_at: result.created_at
+        completed_at: result.created_at,
+        selected_gender: result.selected_gender
       },
       customer: {
         email: isPlaceholderEmail(result.email) ? '' : result.email,

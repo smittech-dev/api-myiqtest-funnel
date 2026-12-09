@@ -224,6 +224,12 @@ export const adminSchemas = {
       last_name: { type: 'string', nullable: true },
       age: { type: 'string', nullable: true },
       gender: { type: 'string', nullable: true },
+      selected_gender: {
+        type: 'string',
+        enum: ['male', 'female'],
+        nullable: true,
+        description: 'Gender picked on the /explore-iq landing page; null when none was picked.'
+      },
       iq_score: { type: 'integer', nullable: true, example: 118 },
       duration_seconds: { type: 'integer', nullable: true, example: 755 },
       language: { type: 'string', example: 'ja' },
@@ -460,6 +466,13 @@ const adminDataPaths = {
           in: 'query',
           name: 'language',
           schema: { type: 'string', enum: ['all', 'ja', 'en'], default: 'all' }
+        },
+        {
+          in: 'query',
+          name: 'gender',
+          schema: { type: 'string', enum: ['all', 'male', 'female', 'none'], default: 'all' },
+          description:
+            'The gender picked on the /explore-iq landing page. none matches attempts without a pick.'
         },
         DATE_PARAM('from'),
         DATE_PARAM('to'),

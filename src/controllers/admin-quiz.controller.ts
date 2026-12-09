@@ -2,12 +2,12 @@ import { Request, Response, NextFunction } from 'express';
 import { adminQuizService } from '../services/admin-quiz.service.js';
 import { ResponseUtil } from '../utils/api-response.util.js';
 import { parseDateRange } from '../utils/date-range.util.js';
-import { AdminQuizStatusFilter } from '../types/admin.types.js';
+import { AdminQuizGenderFilter, AdminQuizStatusFilter } from '../types/admin.types.js';
 
 export class AdminQuizController {
   /**
    * GET /admin/quiz-submissions
-   * Filters: search (quiz id, email or campaign), status, language, from, to, page, page_size
+   * Filters: search (quiz id, email or campaign), status, language, gender, from, to, page, page_size
    */
   static async list(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
@@ -20,6 +20,7 @@ export class AdminQuizController {
         search: req.query.search as string | undefined,
         status: (req.query.status as AdminQuizStatusFilter) || 'all',
         language: (req.query.language as 'all' | 'ja' | 'en') || 'all',
+        gender: (req.query.gender as AdminQuizGenderFilter) || 'all',
         page: Number(req.query.page ?? 1),
         page_size: Number(req.query.page_size ?? 10),
         from: range.from,

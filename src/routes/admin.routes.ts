@@ -33,6 +33,8 @@ const quizListSchema = z.object({
     .enum(['all', 'first_sale', 'cross_sale', 'subscription', 'no_purchase'])
     .optional(),
   language: z.enum(['all', 'ja', 'en']).optional(),
+  // The landing-page gender pick; 'none' finds attempts without one.
+  gender: z.enum(['all', 'male', 'female', 'none']).optional(),
   from: dateFilter,
   to: dateFilter,
   page: z.coerce.number().int().min(1).default(1),

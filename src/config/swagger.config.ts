@@ -218,6 +218,12 @@ export const swaggerSpec = {
           },
           category_scores: { $ref: '#/components/schemas/CategoryScores' },
           duration_seconds: { type: 'integer', minimum: 0, example: 640 },
+          selected_gender: {
+            type: 'string',
+            enum: ['male', 'female'],
+            nullable: true,
+            description: 'Gender picked on the /explore-iq landing page. Omit or null when none was picked.'
+          },
           language: { type: 'string', example: 'ja', description: "'ja' or 'en'; anything else falls back to 'ja'." },
           landing_url_details: { $ref: '#/components/schemas/LandingUrlDetails' }
         }

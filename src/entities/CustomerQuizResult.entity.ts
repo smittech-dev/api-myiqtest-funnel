@@ -100,6 +100,21 @@ export class CustomerQuizResult {
   @Column({ type: 'varchar', length: 50, nullable: true })
   gender!: string | null;
 
+  /**
+   * The gender the visitor picked on a landing page (/explore-iq) before the
+   * quiz: 'male', 'female', or null when nothing was picked — which is every
+   * other entry point, and every result from before this existed.
+   *
+   * Separate from `gender` above, which is the Personal Detail answer (it also
+   * allows 'other', and can be changed there). This one is the explicit choice
+   * that themes the funnel — blue for male, pink for female, the default coral
+   * for null — and it is returned with the quiz so a report opened later, from
+   * an email on another device, is themed the same way.
+   */
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  @Index('idx_customer_quiz_results_selected_gender')
+  selected_gender!: 'male' | 'female' | null;
+
   // Score & Performance
   @Column({ type: 'integer', nullable: true })
   iq_score!: number | null;
